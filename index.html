@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy 23rd Birthday, Mimo!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#44325c;--pink:#ff7fae;--lav:#b9a3f5;--cream:#fff7fb;--dark:#2d2342}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream) radial-gradient(#f3d9ee 2px,transparent 2px) 0 0/28px 28px;overflow-x:hidden;line-height:1.6}
+body.locked{overflow:hidden}
+h1,h2{font-family:'Baloo 2',cursive;line-height:1.15}
+button{font-family:'Baloo 2',cursive;font-size:1.1rem;background:var(--pink);color:#3a1030;border:0;border-radius:99px;padding:12px 28px;cursor:pointer;box-shadow:0 5px 0 #d95588}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #d95588}
+button:focus-visible,#cat:focus-visible,#cat2:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+section{max-width:620px;margin:0 auto;padding:44px 20px;text-align:center}
+h2{font-size:2rem;margin-bottom:18px}
+.win{background:var(--dark);color:#f4edff;border-radius:18px;text-align:left;box-shadow:0 14px 34px #5b3d7a40;overflow:hidden}
+.bar{background:#43355f;padding:10px 14px;font:500 .8rem 'Fira Code',monospace;display:flex;gap:7px;align-items:center}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff8fab}.bar i+i{background:#ffd479}.bar i+i+i{background:#8ee6b0;margin-right:6px}
+pre,.term{font:500 clamp(.72rem,3.1vw,.9rem)/1.8 'Fira Code',monospace;padding:18px;overflow-x:auto}
+.k{color:#ff9ecb}.s{color:#a8efc0}.n{color:#ffd479}.c{color:#a999c9}
+#boot{position:fixed;inset:0;z-index:5;background:var(--dark);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;gap:22px}
+#boot .win{width:100%;max-width:440px;background:#221a34}
+.term{min-height:190px}
+#open{display:none;animation:pop .6s,bounce 1.4s .6s infinite}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+#load{width:100%;max-width:440px;color:#f4edff;text-align:center;font-weight:700}
+#track{position:relative;height:18px;background:#4b3b6b;border-radius:99px;margin:26px 0 10px}
+#fill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(45deg,#ff7fae 0 10px,#ff9ec2 10px 20px);background-size:28px 28px;animation:stripes .7s linear infinite}
+@keyframes stripes{to{background-position:28px 0}}
+#runner{position:absolute;left:0;bottom:12px;font-size:1.9rem;transform:translateX(-50%) scaleX(-1)}
+.dots::after{content:'';animation:dots 1.2s steps(1) infinite}
+@keyframes dots{25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+#digits{display:flex;justify-content:center;align-items:center;font:800 clamp(5rem,28vw,10rem)/1.2 'Baloo 2',cursive;color:var(--pink);text-shadow:0 6px 0 #ffd3e4;height:1.3em;position:relative}
+#digits span{display:inline-block;width:.6em;transition:transform .8s cubic-bezier(.5,-.3,.7,1),opacity .8s,width .7s .1s}
+#digits .z{color:var(--lav);text-shadow:0 6px 0 #e5dcff}
+.swiped .z{transform:translate(170px,230px) rotate(320deg);opacity:0}
+.merged .z{width:0!important}
+#paw{position:absolute;left:-130px;top:35%;width:110px;transition:left .6s ease-in,opacity .3s;opacity:0}
+#paw.go{left:42%;opacity:1}
+#hello{opacity:0;transform:translateY(14px);transition:.7s}
+#hello.show{opacity:1;transform:none}
+#hello h1{font-size:clamp(2rem,9vw,3rem)}
+.link{background:none;box-shadow:none;font-size:.9rem;text-decoration:underline;color:var(--ink);padding:8px}
+#cats{display:flex;justify-content:center;align-items:flex-end;gap:8px}
+#cat2{display:none;background:none;box-shadow:none;padding:0;width:210px;max-width:48%;border-radius:20px}
+#cat2:active{box-shadow:none}
+#cats.two #cat2{display:block;animation:enter 1s cubic-bezier(.2,1.3,.5,1)}
+@keyframes enter{from{transform:translateX(120vw) rotate(25deg)}}
+#cat2.happy .brows{display:none}
+.bday{margin-top:14px;font-weight:700}
+#cat{width:210px;max-width:70%;cursor:pointer;background:none;box-shadow:none;padding:0;border-radius:20px}
+#cat:active{box-shadow:none}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}
+.tail{transform-origin:150px 165px;animation:wag 2.2s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wag{50%{transform:rotate(14deg)}}
+#say{display:inline-block;background:#fff;border:2px solid var(--lav);border-radius:18px;padding:8px 18px;margin-bottom:10px;font-weight:700;min-height:44px}
+.card{background:#fff;border-radius:20px;padding:24px;text-align:left;box-shadow:0 10px 28px #5b3d7a22}
+.card li{list-style:none;padding:9px 0;border-bottom:2px dashed #f0e2f5}.card li:last-child{border:0}
+#cake{width:260px;max-width:85%}
+.flame{animation:flick .5s infinite alternate;transform-origin:bottom;transform-box:fill-box;transition:opacity .4s}
+@keyframes flick{to{transform:scale(.85,1.15)}}
+.out .flame{opacity:0;animation:none}
+#wish{margin:8px 0 18px;font-weight:700;min-height:3.2em}
+#letter{display:none;margin-top:22px;font-size:1.05rem}
+#letter.show{display:block;animation:rise .7s}
+#letter p{margin-bottom:14px}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.fall{position:fixed;top:-30px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+footer{text-align:center;padding:20px 20px 50px;font:500 .8rem 'Fira Code',monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{overflow:hidden}
+html,body,#boot{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cg%20fill%3D%27%23ff7fae%27%20stroke%3D%27%2344325c%27%20stroke-width%3D%271.5%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2722%27%20rx%3D%279%27%20ry%3D%277.5%27/%3E%3Ccircle%20cx%3D%275.5%27%20cy%3D%2714%27%20r%3D%273.8%27/%3E%3Ccircle%20cx%3D%2711.5%27%20cy%3D%276.5%27%20r%3D%273.8%27/%3E%3Ccircle%20cx%3D%2720.5%27%20cy%3D%276.5%27%20r%3D%273.8%27/%3E%3Ccircle%20cx%3D%2726.5%27%20cy%3D%2714%27%20r%3D%273.8%27/%3E%3C/g%3E%3C/svg%3E") 16 16,auto}
+button,button *,#cat,#cat2{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2732%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cg%20fill%3D%27%23b9a3f5%27%20stroke%3D%27%2344325c%27%20stroke-width%3D%271.5%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2722%27%20rx%3D%279%27%20ry%3D%277.5%27/%3E%3Ccircle%20cx%3D%275.5%27%20cy%3D%2714%27%20r%3D%273.8%27/%3E%3Ccircle%20cx%3D%2711.5%27%20cy%3D%276.5%27%20r%3D%273.8%27/%3E%3Ccircle%20cx%3D%2720.5%27%20cy%3D%276.5%27%20r%3D%273.8%27/%3E%3Ccircle%20cx%3D%2726.5%27%20cy%3D%2714%27%20r%3D%273.8%27/%3E%3C/g%3E%3C/svg%3E") 16 16,pointer!important}
+.tap{position:fixed;z-index:10;pointer-events:none;font-size:1.6rem;transform:translate(-50%,-50%);animation:tap .7s forwards}
+@keyframes tap{to{opacity:0;transform:translate(-50%,-120%) scale(1.3)}}
+.hint{margin:-8px 0 16px}
+pre span[id]{display:inline-block;border-radius:6px;padding:0 6px;margin-left:-6px}
+pre span.on{background:#ff7fae55}
+#run{margin-top:22px}
+#run:disabled{opacity:.6;cursor:wait}
+#output div{background:#fff;border-radius:16px;margin-top:14px;padding:12px;font-weight:700;box-shadow:0 8px 20px #5b3d7a22;animation:rise .5s}
+#output b{display:block;font-size:2.8rem;line-height:1.3}
+.wishes{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none}
+.wishes li{background:#fff;border-radius:20px;padding:18px 12px;font-weight:700;box-shadow:0 8px 20px #5b3d7a22}
+.wishes span{display:block;font-size:2.4rem}
+.wishes li:last-child:nth-child(odd){grid-column:1/-1}
+.wishes button{display:block;width:100%;height:100%;min-height:128px;background:#b9a3f5;color:#2d2342;border-radius:20px;padding:16px 10px;font:700 1rem/1.5 Nunito,system-ui,sans-serif;box-shadow:0 8px 20px #5b3d7a22}
+.wishes li{padding:0;background:none;box-shadow:none}
+.wishes button.open{background:#fff;animation:flip .5s}
+@keyframes flip{from{transform:rotateY(90deg)}}
+#party3{display:none;margin-top:30px}
+#party3.show{display:block;animation:rise .8s}
+#say3{display:inline-block;background:#fff;border:2px solid #5cc9a2;border-radius:18px;padding:8px 18px;font-weight:700;margin-bottom:12px}
+.feed{display:flex;justify-content:center;align-items:flex-end;gap:8px}
+#chef{width:190px;max-width:52%;transform-origin:bottom}
+#chef.munch{animation:munch .5s}
+@keyframes munch{25%{transform:scale(1.06,.92)}50%{transform:scale(.96,1.04)}75%{transform:scale(1.04,.95)}}
+#food,#food:active{width:150px;max-width:42%;background:none;box-shadow:none;padding:0;border-radius:14px}
+#food svg{width:100%;transform-origin:bottom;transition:transform .4s,opacity .4s}
+#tummy{font-size:1.4rem;margin:10px 0 14px;letter-spacing:4px}
+#secret{text-align:center;margin-top:18px;border-top:2px dashed #f0e2f5;padding-top:14px}
+#secret p{font-size:.95rem}
+#door{width:58px;height:58px;padding:0;border-radius:50%;font-size:1.6rem;background:#ffe9a8;box-shadow:0 0 0 0 #ffc93c;animation:glow 1.6s infinite}
+@keyframes glow{70%{box-shadow:0 0 0 16px #ffc93c00}100%{box-shadow:0 0 0 0 #ffc93c00}}
+#room{display:none;position:fixed;inset:0;z-index:8;overflow-y:auto;overflow-x:hidden;background:#2d2342;color:#f4edff;text-align:center;padding:18px 16px 50px}
+#room.show{display:block;animation:swing .8s}
+@keyframes swing{from{transform:perspective(900px) rotateY(-90deg);transform-origin:left}to{transform:perspective(900px) rotateY(0);transform-origin:left}}
+.inner{max-width:440px;margin:0 auto}
+#room h2{margin:18px 0 12px}
+#leave,#back{font-size:.9rem;padding:8px 18px}
+#menu button{display:block;width:100%;margin-top:16px;padding:18px}
+#back{display:none;margin-bottom:14px}
+#info{font-weight:700;margin:14px 0;min-height:1.6em}
+#boxes{position:relative;height:150px}
+#boxes button{position:absolute;top:30px;width:31%;height:105px;padding:0;border-radius:16px;font-size:3.2rem;background:#4b3b6b;box-shadow:none;transition:left .35s}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid button{height:84px;padding:0;border-radius:14px;font-size:2.2rem;background:#b9a3f5;box-shadow:none}
+.grid button.up{background:#fff;animation:flip .35s}
+#arena{position:relative;height:340px;background:#43355f;border-radius:20px;overflow:hidden}
+#arena button{position:absolute;width:68px;height:68px;padding:0;background:none;box-shadow:none;font-size:2.8rem;animation:pop .25s}
+#prize svg{width:200px;max-width:65%;margin-top:6px}
+#prize h3{font:800 1.6rem 'Baloo 2',cursive;margin:8px 0}
+#prize button{margin-top:14px}
+.dance svg{animation:dance .8s ease-in-out infinite;transform-origin:bottom center}
+@keyframes dance{0%,100%{transform:rotate(-12deg)}25%,75%{transform:translateY(-16px)}50%{transform:rotate(12deg)}}
+</style>
+</head>
+<body class="locked">
+
+<div id="boot">
+  <div class="win"><div class="bar"><i></i><i></i><i></i>HappyBirthday.java</div><div class="term" id="term" aria-live="polite"></div></div>
+  <div id="load">
+    <div id="track" role="progressbar" aria-label="Loading your present" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div><span id="runner">🐈</span></div>
+    <p><span id="status">Loading your present</span><span class="dots"></span> <b id="pct">0%</b></p>
+  </div>
+  <button id="open">Open your present 🎁</button>
+</div>
+
+<main>
+<section>
+  <div id="digits" role="img" aria-label="2003 becomes 23">
+    <span>2</span><span class="z">0</span><span class="z">0</span><span>3</span>
+    <svg id="paw" viewBox="0 0 110 80" aria-hidden="true"><rect x="-10" y="22" width="75" height="38" rx="19" fill="#f6a65c"/><ellipse cx="74" cy="41" rx="30" ry="28" fill="#f6a65c"/><g fill="#ffd0de"><ellipse cx="70" cy="45" rx="12" ry="11"/><circle cx="90" cy="25" r="6"/><circle cx="97" cy="40" r="6"/><circle cx="91" cy="56" r="6"/></g></svg>
+  </div>
+  <div id="hello">
+    <h1>Happy Birthday, Mimo! 🎉</h1>
+    <p>Today's your birthday!<br><b>29/11/2026</b></p>
+    <p class="bday">Wishing you the best birthday ever! 🎂<br>May your new year be full of happiness, laughter, success and sweet surprises. 💖</p>
+    <button class="link" id="replay">Replay the paw attack</button>
+  </div>
+</section>
+
+<section>
+  <div id="say" aria-live="polite">Psst… pet me!</div><br>
+  <div id="cats"><button id="cat" aria-label="Pet the orange cat">
+    <svg viewBox="0 0 210 210">
+      <path class="tail" d="M150 175 Q205 172 185 115" fill="none" stroke="#f6a65c" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="105" cy="160" rx="58" ry="45" fill="#f6a65c"/><ellipse cx="105" cy="172" rx="32" ry="30" fill="#fff1df"/>
+      <path d="M48 70 L50 15 L92 42Z M162 70 L160 15 L118 42Z" fill="#f6a65c"/><path d="M58 52 L59 29 L77 43Z M152 52 L151 29 L133 43Z" fill="#ffb3c8"/>
+      <ellipse cx="105" cy="86" rx="64" ry="54" fill="#f6a65c"/>
+      <path d="M75 126 L105 6 L135 48Z" transform="translate(8 -2) scale(.92 .45)" fill="#b9a3f5"/><circle cx="105" cy="6" r="6" fill="#ff7fae"/>
+      <ellipse class="eye" cx="82" cy="82" rx="8" ry="11" fill="#2d2342"/><ellipse class="eye" cx="128" cy="82" rx="8" ry="11" fill="#2d2342"/>
+      <ellipse cx="105" cy="108" rx="28" ry="19" fill="#fff1df"/><path d="M98 99h14l-7 8Z" fill="#e8628f"/>
+      <path d="M105 107q-2 12-13 7M105 107q2 12 13 7M70 103l-40-7M70 113l-38 5M140 103l40-7M140 113l38 5" fill="none" stroke="#2d2342" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="80" cy="198" rx="19" ry="10" fill="#fff1df"/><ellipse cx="130" cy="198" rx="19" ry="10" fill="#fff1df"/>
+    </svg>
+  </button>
+  <button id="cat2" aria-label="Pet the grey cat"><svg viewBox="0 0 210 210">
+      <path class="tail" d="M150 175 Q205 172 185 115" fill="none" stroke="#a9a4bd" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="105" cy="160" rx="58" ry="45" fill="#a9a4bd"/><ellipse cx="105" cy="172" rx="32" ry="30" fill="#fff1df"/>
+      <path d="M48 70 L50 15 L92 42Z M162 70 L160 15 L118 42Z" fill="#a9a4bd"/><path d="M58 52 L59 29 L77 43Z M152 52 L151 29 L133 43Z" fill="#ffb3c8"/>
+      <ellipse cx="105" cy="86" rx="64" ry="54" fill="#a9a4bd"/>
+      <path d="M75 126 L105 6 L135 48Z" transform="translate(8 -2) scale(.92 .45)" fill="#ff7fae"/><circle cx="105" cy="6" r="6" fill="#ff7fae"/>
+      <ellipse class="eye" cx="82" cy="82" rx="8" ry="11" fill="#2d2342"/><ellipse class="eye" cx="128" cy="82" rx="8" ry="11" fill="#2d2342"/>
+      <ellipse cx="105" cy="108" rx="28" ry="19" fill="#fff1df"/><path d="M98 99h14l-7 8Z" fill="#e8628f"/>
+      <path d="M105 107q-2 12-13 7M105 107q2 12 13 7M70 103l-40-7M70 113l-38 5M140 103l40-7M140 113l38 5" fill="none" stroke="#2d2342" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="80" cy="198" rx="19" ry="10" fill="#fff1df"/><ellipse cx="130" cy="198" rx="19" ry="10" fill="#fff1df"/>
+    <path class="brows" d="M68 62l26 9M142 62l-26 9" stroke="#2d2342" stroke-width="5" stroke-linecap="round"/></svg>
+  </button></div>
+  <div id="party3">
+    <div id="say3" aria-live="polite"></div>
+    <div class="feed"><div id="chef"><svg viewBox="0 0 210 210">
+      <path class="tail" d="M150 175 Q205 172 185 115" fill="none" stroke="#d9a77f" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="105" cy="160" rx="58" ry="45" fill="#d9a77f"/><ellipse cx="105" cy="172" rx="32" ry="30" fill="#fff1df"/>
+      <path d="M48 70 L50 15 L92 42Z M162 70 L160 15 L118 42Z" fill="#d9a77f"/><path d="M58 52 L59 29 L77 43Z M152 52 L151 29 L133 43Z" fill="#ffb3c8"/>
+      <ellipse cx="105" cy="86" rx="64" ry="54" fill="#d9a77f"/>
+      <path d="M75 126 L105 6 L135 48Z" transform="translate(8 -2) scale(.92 .45)" fill="#5cc9a2"/><circle cx="105" cy="6" r="6" fill="#ff7fae"/>
+      <ellipse class="eye" cx="82" cy="82" rx="8" ry="11" fill="#2d2342"/><ellipse class="eye" cx="128" cy="82" rx="8" ry="11" fill="#2d2342"/>
+      <ellipse cx="105" cy="108" rx="28" ry="19" fill="#fff1df"/><path d="M98 99h14l-7 8Z" fill="#e8628f"/>
+      <path d="M105 107q-2 12-13 7M105 107q2 12 13 7M70 103l-40-7M70 113l-38 5M140 103l40-7M140 113l38 5" fill="none" stroke="#2d2342" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="80" cy="198" rx="19" ry="10" fill="#fff1df"/><ellipse cx="130" cy="198" rx="19" ry="10" fill="#fff1df"/>
+    </svg></div><button id="food" aria-label="Feed the cat some fish cake"><svg viewBox="0 0 160 125" aria-hidden="true">
+<rect x="22" y="58" width="116" height="50" rx="14" fill="#ffc2d8"/><path d="M22 72q0-14 14-14h88q14 0 14 14q-10 16-23 0q-11 16-23 0q-12 16-24 0q-11 16-23 0q-12 16-23 0Z" fill="#fff"/>
+<rect x="10" y="106" width="140" height="10" rx="5" fill="#b9a3f5"/>
+<path d="M112 40l24-18v36Z" fill="#4f9fd6"/><ellipse cx="76" cy="40" rx="44" ry="21" fill="#72bdee"/><circle cx="52" cy="34" r="4.5" fill="#2d2342"/><path d="M38 45q8 7 16 2M72 25q12 15 0 30M90 28q10 12 0 24" fill="none" stroke="#2d2342" stroke-width="2.5" stroke-linecap="round"/></svg></button></div>
+    <div id="tummy" aria-live="polite"></div>
+    <button id="feed">Feed a bite 🐟🍰</button>
+  </div>
+</section>
+
+<section>
+  <h2>Run the birthday code ☕</h2>
+  <p class="hint">Press <b>Run</b> and see what happens!</p>
+  <div class="win"><div class="bar"><i></i><i></i><i></i>Mimo.java</div>
+<pre><span class="k">public class</span> Mimo {
+  <span class="k">public static void</span> main(String[] args) {
+    <span id="l0">glowUp();</span>
+    <span id="l1">eatCake();</span>
+    <span id="l2">petCats();</span>
+    <span id="l3">happyBirthday();</span>
+  }
+}</pre></div>
+  <button id="run">▶ Run</button>
+  <div id="output" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>What I wish for you this new year ✨</h2>
+  <p class="hint">Tap each card to reveal a wish 🎁</p>
+  <ul class="wishes">
+    <li><span>🏆</span>Big success in your life</li>
+    <li><span>🎓</span>Getting your master's degree</li>
+    <li><span>👩‍🏫</span>Becoming a great professor</li>
+    <li><span>💻</span>A brand new laptop</li>
+    <li><span>🎮</span>Getting GTA 6</li>
+    <li><span>💰</span>Being very rich and getting a new cat</li>
+    <li><span>🐱</span>Lots of cat cuddles</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Make a wish 🕯️</h2>
+  <svg id="cake" viewBox="0 0 260 220" role="img" aria-label="Birthday cake with 2 and 3 candles">
+    <g class="flame" fill="#ffb02e"><path d="M104 8q18 24 0 32q-18-8 0-32Z"/></g><g class="flame" fill="#ffb02e"><path d="M156 8q18 24 0 32q-18-8 0-32Z"/></g>
+    <g font-family="'Baloo 2',cursive" font-size="64" font-weight="800" text-anchor="middle" fill="#8f73e0"><text x="104" y="92">2</text><text x="156" y="92">3</text></g>
+    <rect x="55" y="92" width="150" height="55" rx="14" fill="#ffc2d8"/><rect x="25" y="140" width="210" height="65" rx="16" fill="#b9a3f5"/>
+    <path d="M55 106q0-14 14-14h122q14 0 14 14q-12 18-25 0q-12 18-25 0q-12 18-25 0q-12 18-25 0q-12 18-25 0q-12 18-25 0Z" fill="#fff"/>
+    <g fill="#fff"><circle cx="60" cy="175" r="6"/><circle cx="95" cy="175" r="6"/><circle cx="130" cy="175" r="6"/><circle cx="165" cy="175" r="6"/><circle cx="200" cy="175" r="6"/></g>
+    <rect x="10" y="203" width="240" height="10" rx="5" fill="#e3cfea"/>
+  </svg>
+  <p id="wish" aria-live="polite">Close your eyes, make a wish, then press the button.</p>
+  <button id="blow">Blow out the candles 🌬️</button>
+  <div class="card" id="letter">
+    <p><b>Dear Mimo,</b></p>
+    <p>Happy 23rd birthday! 🎂</p>
+    <p>Today is all about you. I hope this new year brings you lots of happiness, good health and reasons to laugh until your cheeks hurt.</p>
+    <p>I hope you wake up every day in a good mood, always feel happy, and find something that makes you smile (preferably a cat).</p>
+    <p>Keep being the wonderful you. I'm so happy to have you as my friend.</p>
+    <p>With lots of love 💖💖💖<br><b>Youmna</b></p>
+    <div id="secret"><p>Psst… some paws hide secrets 🤫</p><button id="door" aria-label="Open the secret door">🐾</button></div>
+  </div>
+</section>
+</main>
+<div id="room" role="dialog" aria-modal="true" aria-label="Secret room">
+  <div class="inner">
+    <button id="leave">✕ Leave the secret room</button>
+    <h2>Mimo's Secret Room 🚪🐾</h2>
+    <div id="menu">
+      <p>You found it! Pick a game.</p>
+      <button data-g="boxes">📦 Find the Hidden Cat</button>
+      <button data-g="memory">🃏 Cat Memory Match</button>
+      <button data-g="gifts">🎁 Catch the Gifts</button>
+    </div>
+    <button id="back">← All games</button>
+    <div id="stage"></div>
+    <p id="info" aria-live="polite"></p>
+    <div id="prize"></div>
+  </div>
+</div>
+<template id="queen"><svg viewBox="0 0 210 210">
+      <path class="tail" d="M150 175 Q205 172 185 115" fill="none" stroke="#f6a65c" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="105" cy="160" rx="58" ry="45" fill="#f6a65c"/><ellipse cx="105" cy="172" rx="32" ry="30" fill="#fff1df"/>
+      <path d="M48 70 L50 15 L92 42Z M162 70 L160 15 L118 42Z" fill="#f6a65c"/><path d="M58 52 L59 29 L77 43Z M152 52 L151 29 L133 43Z" fill="#ffb3c8"/>
+      <ellipse cx="105" cy="86" rx="64" ry="54" fill="#f6a65c"/>
+      <path d="M75 126 L105 6 L135 48Z" transform="translate(8 -2) scale(.92 .45)" fill="none"/><circle cx="105" cy="6" r="6" fill="none"/>
+      <ellipse class="eye" cx="82" cy="82" rx="8" ry="11" fill="#2d2342"/><ellipse class="eye" cx="128" cy="82" rx="8" ry="11" fill="#2d2342"/>
+      <ellipse cx="105" cy="108" rx="28" ry="19" fill="#fff1df"/><path d="M98 99h14l-7 8Z" fill="#e8628f"/>
+      <path d="M105 107q-2 12-13 7M105 107q2 12 13 7M70 103l-40-7M70 113l-38 5M140 103l40-7M140 113l38 5" fill="none" stroke="#2d2342" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="80" cy="198" rx="19" ry="10" fill="#fff1df"/><ellipse cx="130" cy="198" rx="19" ry="10" fill="#fff1df"/>
+    <path d="M66 40L62 6L86 23L105 0L124 23L148 6L144 40Z" fill="#ffd23f" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><circle cx="105" cy="26" r="6" fill="#ff7fae"/></svg></template>
+<template id="dancer"><svg viewBox="0 0 210 210">
+      <path class="tail" d="M150 175 Q205 172 185 115" fill="none" stroke="#f6a65c" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="105" cy="160" rx="58" ry="45" fill="#f6a65c"/><ellipse cx="105" cy="172" rx="32" ry="30" fill="#fff1df"/>
+      <path d="M48 70 L50 15 L92 42Z M162 70 L160 15 L118 42Z" fill="#f6a65c"/><path d="M58 52 L59 29 L77 43Z M152 52 L151 29 L133 43Z" fill="#ffb3c8"/>
+      <ellipse cx="105" cy="86" rx="64" ry="54" fill="#f6a65c"/>
+      <path d="M75 126 L105 6 L135 48Z" transform="translate(8 -2) scale(.92 .45)" fill="#b9a3f5"/><circle cx="105" cy="6" r="6" fill="#ff7fae"/>
+      <ellipse class="eye" cx="82" cy="82" rx="8" ry="11" fill="#2d2342"/><ellipse class="eye" cx="128" cy="82" rx="8" ry="11" fill="#2d2342"/>
+      <ellipse cx="105" cy="108" rx="28" ry="19" fill="#fff1df"/><path d="M98 99h14l-7 8Z" fill="#e8628f"/>
+      <path d="M105 107q-2 12-13 7M105 107q2 12 13 7M70 103l-40-7M70 113l-38 5M140 103l40-7M140 113l38 5" fill="none" stroke="#2d2342" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="80" cy="198" rx="19" ry="10" fill="#fff1df"/><ellipse cx="130" cy="198" rx="19" ry="10" fill="#fff1df"/>
+    </svg></template>
+
+<footer>Compiled with love · 0 errors, 0 warnings, many cats 🐾</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const lines=['> javac HappyBirthday.java','Compiling birthday wishes...','<span class="n">⚠ A cat sat on the keyboard.</span>','Retrying with extra treats... 🐟','<span class="s">✔ BUILD SUCCESSFUL</span>','> java HappyBirthday Mimo'];
+const marks=[[0,0],[10,1],[48,2],[66,3],[99,4],[100,5]];
+const labels=['Loading your present','Baking the cake 🎂','Waking up the cats 🐱','Wrapping your gift 🎀'];
+let pct=0,shown=0,hold=0;
+function load(){
+  while(shown<marks.length&&pct>=marks[shown][0])$('term').innerHTML+=lines[marks[shown++][1]]+'<br>';
+  $('fill').style.width=pct+'%';$('runner').style.left=pct+'%';$('pct').textContent=pct+'%';
+  $('track').setAttribute('aria-valuenow',pct);
+  $('status').textContent=labels[Math.min(3,Math.floor(pct/26))];
+  if(pct===100){$('load').style.display='none';$('open').style.display='inline-block';return}
+  let wait=65;
+  if((pct===48||pct===99)&&!hold){hold=1;wait=1100}else{pct++;hold=0}
+  setTimeout(load,wait);
+}
+setTimeout(load,400);
+let timers=[];
+function intro(){
+  timers.forEach(clearTimeout);
+  const d=$('digits'),p=$('paw');
+  d.className='';p.className.baseVal='';$('hello').className='';
+  const at=(t,f)=>timers.push(setTimeout(f,t));
+  at(1200,()=>p.classList.add('go'));
+  at(1750,()=>d.classList.add('swiped'));
+  at(2200,()=>p.classList.remove('go'));
+  at(2700,()=>d.classList.add('merged'));
+  at(3500,()=>{$('hello').classList.add('show');party(40)});
+}
+function party(n){
+  const e=['🎉','💖','🐾','✨','🐱','🎀'];
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');s.className='fall';s.textContent=e[i%e.length];s.setAttribute('aria-hidden','true');
+    s.style.left=Math.random()*95+'vw';s.style.animationDuration=2+Math.random()*2.5+'s';s.style.animationDelay=Math.random()*.7+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),5500);
+  }
+}
+$('open').onclick=()=>{$('boot').remove();document.body.classList.remove('locked');scrollTo(0,0);intro()};
+$('replay').onclick=intro;
+const meows=['Meow! Happy birthday! 🎂','Purrrr… 23 looks great on you','You are purr-fect just the way you are 🐾','Sending you a big, fluffy hug 🤗','Okay, one more pet. 💕'];
+let m=0,pets=0;
+$('cat').onclick=()=>{
+  $('say').textContent=meows[m++%meows.length];party(6);
+  if(++pets===2){
+    $('cat').disabled=true;
+    setTimeout(()=>{$('cats').classList.add('two');$('say').textContent='Grey cat: HEY! Why is only SHE getting pets?! 😾';$('cat').disabled=false},900);
+  }
+};
+let g=0,called=false,bites=0;
+const yum=['Mmm… fishy cake! One more? 😋','So yummy! More, please! 🐟','My tummy is getting happy… 😽','Just one last bite! 🥺'];
+function arrive(){
+  $('party3').classList.add('show');
+  $('say3').textContent='Chef cat: I brought a fish cake! Feed me 🥺';
+  feedView();$('party3').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function feedView(){
+  $('tummy').textContent='💖'.repeat(bites)+'🤍'.repeat(5-bites);
+  const c=$('food').firstElementChild;
+  c.style.transform='scale('+(1-bites*.16)+')';c.style.opacity=bites===5?0:1;
+  $('feed').textContent=bites===5?'Bring another cake 🎂':'Feed a bite 🐟🍰';
+}
+function feed(){
+  if(bites===5){bites=0;feedView();$('say3').textContent='Chef cat: More cake?! Yay! 😻';return}
+  bites++;feedView();
+  const c=$('chef');c.classList.remove('munch');void c.offsetWidth;c.classList.add('munch');
+  $('say3').textContent=bites===5?'🎉 HAPPY BIRTHDAY, MIMO! 🎂💖':'Chef cat: '+yum[bites-1];
+  party(bites===5?60:4);
+}
+$('feed').onclick=feed;$('food').onclick=()=>{if(bites<5)feed()};
+const jealous=['Okay… I forgive you. Happy birthday! 😽','I am the cuter one, right? 😼','Best friends now. Both of us love you! 💕'];
+$('cat2').onclick=()=>{if(!called){called=true;setTimeout(arrive,1800)}$('cat2').classList.add('happy');$('say').textContent='Grey cat: '+jealous[g++%jealous.length];party(8)};
+$('blow').onclick=()=>{
+  const out=$('cake').classList.toggle('out');
+  $('letter').classList.toggle('show',out);
+  $('wish').textContent=out?'Wish saved! 🌟 You have a message below.':'Close your eyes, make a wish, then press the button.';
+  $('blow').textContent=out?'Light them again 🕯️':'Blow out the candles 🌬️';
+  if(out)party(50);
+};
+const steps=[['🌸','Getting even prettier and happier... ✨'],['🎂','Eating cake... yum!'],['🐱','Petting cats... purrr'],['🥳','Happy Birthday, Mimo! 💖']];
+$('run').onclick=()=>{
+  const r=$('run');r.disabled=true;r.textContent='Running...';$('output').innerHTML='';
+  steps.forEach(([e,t],i)=>setTimeout(()=>{
+    document.querySelectorAll('pre span.on').forEach(x=>x.classList.remove('on'));$('l'+i).classList.add('on');
+    const d=document.createElement('div');d.innerHTML='<b>'+e+'</b>'+t;$('output').appendChild(d);
+    if(i===steps.length-1){party(45);$('l'+i).classList.remove('on');r.disabled=false;r.textContent='▶ Run again'}
+  },300+i*1200));
+};
+addEventListener('pointerdown',e=>{
+  const s=document.createElement('span');s.className='tap';s.textContent='🐾';s.setAttribute('aria-hidden','true');
+  s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),700);
+});
+document.querySelectorAll('.wishes li').forEach((li,i)=>{
+  const wish=li.innerHTML,b=document.createElement('button');
+  b.innerHTML='<span>🎁</span>Wish #'+(i+1);b.setAttribute('aria-live','polite');
+  li.textContent='';li.appendChild(b);
+  b.onclick=()=>{if(b.classList.contains('open'))return;b.innerHTML=wish;b.classList.add('open');party(5)};
+});
+let gt=[],game='';
+const later=(t,f)=>gt.push(setTimeout(f,t)), info=t=>$('info').textContent=t, shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function clearGame(){gt.forEach(clearTimeout);gt=[];$('stage').innerHTML='';$('prize').innerHTML='';$('prize').className='';info('')}
+function menu(){clearGame();$('menu').style.display='block';$('back').style.display='none'}
+function win(html,tpl,dance){
+  $('prize').innerHTML=(tpl?$(tpl).innerHTML:'')+html+'<br><button id="again">Play again 🔁</button>';
+  if(dance)$('prize').className='dance';
+  $('again').onclick=()=>start(game);party(55);
+  $('prize').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const games={
+boxes(){
+  let found=0,tries=0,ready=false,pos=[0,1,2],home=0;
+  $('stage').innerHTML='<div id="boxes"></div><button id="shuf">Shuffle the boxes 🔀</button>';
+  const bs=[0,1,2].map(i=>{const b=document.createElement('button');b.textContent='📦';b.setAttribute('aria-label','Box '+(i+1));$('boxes').appendChild(b);return b});
+  const place=()=>bs.forEach((b,i)=>b.style.left=pos[i]*34.5+'%');
+  const peek=()=>{ready=false;bs.forEach(b=>b.textContent='📦');bs[home].textContent='🐱';$('shuf').style.display='inline-block';info('Watch the cat! Found: '+found+'/3')};
+  $('shuf').onclick=()=>{
+    $('shuf').style.display='none';bs[home].textContent='📦';info('Shuffling…');
+    const n=5+found*2;
+    for(let s=0;s<n;s++)later(300+s*450,()=>{const [a,b]=shuffle([0,1,2]);[pos[a],pos[b]]=[pos[b],pos[a]];place()});
+    later(300+n*450+200,()=>{ready=true;info('Where is the cat? 🤔')});
+  };
+  bs.forEach((b,i)=>b.onclick=()=>{
+    if(!ready)return;ready=false;tries++;bs[home].textContent='🐱';
+    if(i===home){found++;info('You found me! 😻 '+found+'/3');party(8)}else{b.textContent='🧶';info('Only yarn in here! Try again 🙀')}
+    later(1600,()=>{
+      if(found<3){home=Math.floor(Math.random()*3);peek();return}
+      $('stage').innerHTML='';info('');
+      const score=Math.round(300/tries);
+      win('<h3>You\'re the queen of today! 👑</h3><p>Your score: <b>'+score+'/100</b> '+'⭐'.repeat(score===100?3:score>=60?2:1)+'<br>3 cats found in '+tries+' tries</p>','queen');
+    });
+  });
+  place();peek();
+},
+memory(){
+  let first=null,busy=false,pairs=0,moves=0;
+  $('stage').innerHTML='<div class="grid"></div>';info('Find all 6 pairs!');
+  shuffle(['😺','🎂','🐟','💻','🎁','☕'].flatMap(x=>[x,x])).forEach((e,i)=>{
+    const c=document.createElement('button');c.textContent='🐾';c.setAttribute('aria-label','Card '+(i+1));$('stage').firstChild.appendChild(c);
+    c.onclick=()=>{
+      if(busy||c.classList.contains('up'))return;
+      c.textContent=e;c.classList.add('up');c.setAttribute('aria-label',e);
+      if(!first){first=c;return}
+      moves++;const a=first;first=null;
+      if(a.textContent===e){info('A match! 💖');if(++pairs===6)later(700,()=>{info('');win('<h3>Secret wish unlocked 💌</h3><p>May all your dreams find their perfect match, Mimo! 💖<br>Finished in '+moves+' moves</p>')})}
+      else{busy=true;later(850,()=>{[a,c].forEach(x=>{x.textContent='🐾';x.classList.remove('up');x.setAttribute('aria-label','Hidden card')});busy=false})}
+    };
+  });
+},
+gifts(){
+  let n=0;
+  $('stage').innerHTML='<div id="arena"></div>';info('Tap the gifts before they vanish! 0/10');
+  (function spawn(){
+    const a=$('arena'),b=document.createElement('button');let wait;
+    b.textContent='🎁';b.setAttribute('aria-label','Gift');
+    b.style.left=Math.random()*(a.clientWidth-68)+'px';b.style.top=Math.random()*(a.clientHeight-68)+'px';
+    a.innerHTML='';a.appendChild(b);
+    wait=setTimeout(spawn,1300);gt.push(wait);
+    b.onclick=()=>{
+      clearTimeout(wait);b.remove();info('Tap the gifts before they vanish! '+(++n)+'/10');
+      if(n<10)later(250,spawn);
+      else{$('stage').innerHTML='';info('');win('<h3>You caught them all! 💃🐱</h3><p>The cat is dancing for your birthday!</p>','dancer',true)}
+    };
+  })();
+}};
+function start(k){game=k;clearGame();$('menu').style.display='none';$('back').style.display='inline-block';games[k]()}
+$('door').onclick=()=>{menu();$('room').classList.add('show');$('room').scrollTop=0;document.body.classList.add('locked');$('leave').focus()};
+function leave(){clearGame();$('room').classList.remove('show');document.body.classList.remove('locked');$('door').focus({preventScroll:true})}
+$('leave').onclick=leave;$('back').onclick=menu;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('room').classList.contains('show'))leave()});
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>start(b.dataset.g));
+</script>
+</body>
+</html>
