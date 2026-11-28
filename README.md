@@ -8,10 +8,9 @@ It's designed for your **phone, laptop and desktop**.
 1. **Open your present.** Wait for the loading cat to reach 100%.
 2. **Pet the orange cat.** One pet might not be enough…
 3. **Find the jealous cat.** Someone doesn't like being left out 😾 When the grey cat shows up, give it some love too.
-4. **Meet the chef cat** 👨‍🍳 Wait a moment after petting the grey cat. Then feed the chef its fish cake until you see a special message.
-5. **Run the birthday code** ☕ Press ▶ Run and watch what happens.
-6. **Reveal your wishes** ✨ Tap all 7 gift cards.
-7. **Make a wish** 🕯️ Blow out the candles. A message is waiting for you.
+4. **Run the birthday code** ☕ Press ▶ Run and watch what happens.
+5. **Reveal your wishes** ✨ Tap all 7 gift cards.
+6. **Make a wish** 🕯️ Blow out the candles. A message is waiting for you.
 
 ## 🤫 The secret door
 
